@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniPiano — Assistance</title>
+<meta name="description" content="Assistance OmniPiano : questions fréquentes, achat unique, restauration, confidentialité et contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B4652F'/%3E%3Crect x='10' y='14' width='44' height='36' rx='6' fill='%23F7F3EA'/%3E%3Crect x='10' y='14' width='8.8' height='36' fill='%23F7F3EA'/%3E%3Cline x1='18.8' y1='14' x2='18.8' y2='50' stroke='%23C9BFAF' stroke-width='1.5'/%3E%3Cline x1='27.6' y1='14' x2='27.6' y2='50' stroke='%23C9BFAF' stroke-width='1.5'/%3E%3Cline x1='36.4' y1='14' x2='36.4' y2='50' stroke='%23C9BFAF' stroke-width='1.5'/%3E%3Cline x1='45.2' y1='14' x2='45.2' y2='50' stroke='%23C9BFAF' stroke-width='1.5'/%3E%3Crect x='15.5' y='14' width='6.5' height='21' fill='%23222B3F'/%3E%3Crect x='24.3' y='14' width='6.5' height='21' fill='%23222B3F'/%3E%3Crect x='41.9' y='14' width='6.5' height='21' fill='%23222B3F'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #F4F1EA;
+    --surface: #FFFFFF;
+    --surface-high: #FBF9F4;
+    --ink: #222B3F;
+    --ink-2: #5C6373;
+    --ink-3: #8B8F9A;
+    --copper: #B4652F;
+    --copper-ink: #96521F;
+    --copper-soft: rgba(180, 101, 47, 0.12);
+    --separator: rgba(34, 43, 63, 0.12);
+    --shadow: 0 1px 2px rgba(34, 43, 63, 0.04), 0 12px 32px rgba(34, 43, 63, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #131A2B;
+      --surface: #1B2336;
+      --surface-high: #212A40;
+      --ink: #EDEAE2;
+      --ink-2: #A9AEBC;
+      --ink-3: #7C8291;
+      --copper: #C97C3F;
+      --copper-ink: #D89058;
+      --copper-soft: rgba(201, 124, 63, 0.16);
+      --separator: rgba(237, 234, 226, 0.14);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 56px 0 8px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand svg.tile { width: 52px; height: 52px; border-radius: 12px; box-shadow: var(--shadow); flex: none; }
+  .brand-name { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand-sub { font-size: 14px; color: var(--ink-2); margin-top: 1px; }
+
+  .wave { display: block; width: 100%; height: 26px; margin: 28px 0 8px; }
+
+  h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; margin: 24px 0 6px; }
+  .lede { font-size: 17px; color: var(--ink-2); max-width: 46ch; }
+
+  main { padding-bottom: 24px; }
+  section { margin-top: 40px; }
+  .overline {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--ink-2); margin-bottom: 12px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--separator);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 26px;
+  }
+
+  .contact-card { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; justify-content: space-between; }
+  .contact-card p { color: var(--ink-2); font-size: 15px; max-width: 38ch; }
+  .contact-card strong { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--copper); color: #FBF6EC; text-decoration: none;
+    font-weight: 700; font-size: 16px;
+    padding: 14px 26px; border-radius: 12px; min-height: 44px;
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover { filter: brightness(1.07); }
+  .btn:active { transform: scale(0.98); }
+  .mail { font-size: 14px; color: var(--ink-3); margin-top: 10px; }
+  .mail a { color: var(--copper-ink); text-decoration: none; font-weight: 600; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--separator);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 22px;
+    font-weight: 650; font-size: 16.5px;
+    min-height: 44px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ""; flex: none; width: 10px; height: 10px;
+    border-right: 2px solid var(--copper-ink); border-bottom: 2px solid var(--copper-ink);
+    transform: rotate(45deg); transition: transform 0.2s ease; margin-top: -4px;
+  }
+  details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+  details .answer { padding: 0 22px 20px; color: var(--ink-2); font-size: 15.5px; }
+  details .answer p + p { margin-top: 10px; }
+  details .answer a { color: var(--copper-ink); font-weight: 600; text-decoration: none; }
+  .chip {
+    display: inline-block; background: var(--copper-soft); color: var(--copper-ink);
+    border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700;
+  }
+
+  .privacy-note { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .privacy-note p { color: var(--ink-2); font-size: 15px; flex: 1 1 34ch; }
+  .link-quiet {
+    color: var(--copper-ink); font-weight: 700; text-decoration: none; font-size: 15px;
+    padding: 10px 0; display: inline-block;
+  }
+  .link-quiet:hover { text-decoration: underline; }
+
+  footer {
+    margin-top: 56px; padding: 28px 0 44px;
+    border-top: 1px solid var(--separator);
+    color: var(--ink-3); font-size: 13.5px;
+    display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+  }
+  footer a { color: var(--ink-2); text-decoration: none; }
+  footer a:hover { color: var(--copper-ink); }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 32px; }
+    header { padding-top: 40px; }
+    .card { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <svg class="tile" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#B4652F"/>
+        <rect x="10" y="14" width="44" height="36" rx="6" fill="#F7F3EA"/>
+        <line x1="18.8" y1="14" x2="18.8" y2="50" stroke="#C9BFAF" stroke-width="1.5"/>
+        <line x1="27.6" y1="14" x2="27.6" y2="50" stroke="#C9BFAF" stroke-width="1.5"/>
+        <line x1="36.4" y1="14" x2="36.4" y2="50" stroke="#C9BFAF" stroke-width="1.5"/>
+        <line x1="45.2" y1="14" x2="45.2" y2="50" stroke="#C9BFAF" stroke-width="1.5"/>
+        <rect x="15.5" y="14" width="6.5" height="21" fill="#222B3F"/>
+        <rect x="24.3" y="14" width="6.5" height="21" fill="#222B3F"/>
+        <rect x="41.9" y="14" width="6.5" height="21" fill="#222B3F"/>
+      </svg>
+      <div>
+        <div class="brand-name">OmniPiano</div>
+        <div class="brand-sub">Du premier accord à l'autonomie</div>
+      </div>
+    </div>
+
+    <h1>Assistance</h1>
+    <p class="lede">Une question, un souci, une idée ? Cette page rassemble les réponses les plus utiles — et un moyen simple de nous écrire.</p>
+
+    <svg class="wave" viewBox="0 0 680 26" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,13 C57,2 113,24 170,13 C227,2 283,24 340,13 C397,2 453,24 510,13 C567,2 623,24 680,13" fill="none" stroke="#B4652F" stroke-width="1.6" opacity="0.55"/>
+      <path d="M0,15 C57,5 113,25 170,15 C227,5 283,25 340,15 C397,5 453,25 510,15 C567,5 623,25 680,15" fill="none" stroke="#B4652F" stroke-width="1.1" opacity="0.3"/>
+      <path d="M0,11 C57,1 113,21 170,11 C227,1 283,21 340,11 C397,1 453,21 510,11 C567,1 623,21 680,11" fill="none" stroke="#B4652F" stroke-width="0.9" opacity="0.18"/>
+    </svg>
+  </header>
+
+  <main>
+    <section id="contact">
+      <div class="overline">Nous écrire</div>
+      <div class="card contact-card">
+        <p><strong>Le plus court chemin :</strong> un e-mail. Décrivez ce qui s'est passé, l'appareil utilisé, et nous répondons sous 48 heures.</p>
+        <div>
+          <a class="btn" href="mailto:guitirer@gmail.com?subject=OmniPiano%20%E2%80%94%20Assistance">Écrire à l'assistance</a>
+          <div class="mail"><a href="mailto:guitirer@gmail.com">guitirer@gmail.com</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="overline">Questions fréquentes</div>
+
+      <details>
+        <summary>Comment débloquer tout le contenu ?</summary>
+        <div class="answer">
+          <p>OmniPiano se télécharge gratuitement avec un échantillon de chaque module. <span class="chip">Achat unique</span> — pas d'abonnement : un seul achat ouvre l'intégralité du contenu, pour toujours.</p>
+          <p>Dans l'application : ouvrez un contenu verrouillé puis touchez <strong>« Débloquer l'accès complet »</strong>, ou passez par <strong>Profil → Achat</strong>. Le prix s'affiche dans votre devise, directement depuis l'App Store.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>J'ai changé d'appareil ou réinstallé l'app : comment récupérer mon achat ?</summary>
+        <div class="answer">
+          <p>Votre achat est lié à votre identifiant Apple. Sur le nouvel appareil, ouvrez l'écran d'achat ou <strong>Profil → Achat</strong>, puis touchez <strong>« Restaurer mes achats »</strong> : l'accès complet revient immédiatement, sans repayer.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Que comprend la version gratuite ?</summary>
+        <div class="answer">
+          <p>Le premier module du cours (6 leçons), la gamme majeure dans tout l'atelier, un exercice de coordination par famille (dont le Hanon n° 1), l'exercice d'écoute « Comparaison » et trois partitions : Für Elise, le Prélude BWV 846 et la Gymnopédie n° 1.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Puis-je importer mes propres partitions ?</summary>
+        <div class="answer">
+          <p>Oui, avec l'accès complet : l'application lit les fichiers <strong>MusicXML</strong> (.musicxml, .xml, .mxl) et les joue sur le clavier, doigtés compris.</p>
+          <p>Le PDF n'est pas une partition lisible par une machine : convertissez-le d'abord en MusicXML (par exemple avec Audiveris ou MuseScore), puis importez le résultat — l'application vous guide dans Studio → Partitions → Aide.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>L'application fonctionne-t-elle hors ligne ?</summary>
+        <div class="answer">
+          <p>Oui, entièrement : tout le contenu — cours, gammes, exercices, sons du piano, partitions livrées — est embarqué dans l'application. Aucune connexion n'est nécessaire pour pratiquer.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Où sont stockées mes données ?</summary>
+        <div class="answer">
+          <p>Sur votre appareil, et nulle part ailleurs : pas de compte, pas de serveur, pas de publicité. Vous pouvez consulter et effacer vos données à tout moment dans <strong>Profil → Données locales</strong>.</p>
+          <p>Le détail est dans notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Comment demander un remboursement ?</summary>
+        <div class="answer">
+          <p>Les achats sont gérés par Apple : rendez-vous sur <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>, connectez-vous avec votre identifiant Apple et suivez « Demander un remboursement ».</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Sur quels appareils l'application fonctionne-t-elle ?</summary>
+        <div class="answer">
+          <p>Sur iPhone et iPad (iOS 18 ou plus récent). Un seul achat vaut pour tous vos appareils connectés au même identifiant Apple.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="confidentialite">
+      <div class="overline">Confidentialité</div>
+      <div class="card privacy-note">
+        <p><strong>Aucune donnée collectée.</strong> OmniPiano n'a ni compte, ni traceur, ni publicité : votre progression reste sur votre appareil.</p>
+        <a class="link-quiet" href="confidentialite.html">Lire la politique de confidentialité →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 Fatoumata Tirera — OmniPiano</div>
+    <div>
+      <a href="confidentialite.html">Confidentialité</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:guitirer@gmail.com">Contact</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
